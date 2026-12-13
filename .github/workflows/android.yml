@@ -16,6 +16,8 @@ jobs:
           distribution: temurin
           java-version: 21
       - run: npm install
+      - name: Contacts plugin (optional)
+        run: npm install @capacitor-community/contacts@^7.0.0 || npm install @capacitor-community/contacts --legacy-peer-deps || echo "contacts plugin skipped"
       - run: npx cap add android
       - run: bash ci/patch-android.sh
       - run: npx cap sync android
